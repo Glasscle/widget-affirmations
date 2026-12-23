@@ -1,0 +1,14 @@
+/* Design « Clair rose pivoine » : tendre, avec une réponse qui claque. */
+:root {
+  --fond: #ffe1ea;
+  --texte: #5a0f2e;
+  --bord: 0;
+  --arrondi: 22px;
+
+  --cadre: #ffffff;
+  --cadre-reponse: #d42a66;
+  --texte-reponse: #ffffff;
+
+  --bouton: #5a0f2e;
+  --texte-bouton: #ffffff;
+}

@@ -1,0 +1,16 @@
+/* Design « Clair bleu glacier » : des traits fins, une écriture légère. */
+:root {
+  --graisse: 300;
+
+  --fond: #e3f1fb;
+  --texte: #12395a;
+  --bord: 1px solid #6fa5cf;
+  --arrondi: 4px;
+
+  --cadre: #f8fcff;
+  --cadre-reponse: #b5dcf6;
+  --texte-reponse: #0e3350;
+
+  --bouton: #12598f;
+  --texte-bouton: #ffffff;
+}

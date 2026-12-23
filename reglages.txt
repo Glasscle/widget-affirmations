@@ -15,6 +15,11 @@ message de fin -> Bravo, vous êtes sur la bonne voie. || Revenez demain.
 
 # Les choix du menu « Réglages » du widget. Un choix par ligne, écrit :  design FICHIER -> nom affiché
 design clair -> Clair jaune d'œuf
+design glacier -> Clair bleu glacier
+design lavande -> Clair violet lavande
+design pivoine -> Clair rose pivoine
+design sable -> Clair beige sable
+design noir-et-blanc -> Noir et blanc
 design nuit -> Nuit
 
 mode ordre -> Ordre

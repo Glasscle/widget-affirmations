@@ -88,7 +88,7 @@ button:active { transform: translateY(1px); }
 
 details { width: 100%; max-width: 30rem; }
 summary { width: fit-content; margin: auto; padding: 10px; cursor: pointer; }
-.menus { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: .75rem; }
+.menus { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; padding-bottom: .75rem; }
 label { display: grid; gap: 4px; }
 select {
   width: 100%;

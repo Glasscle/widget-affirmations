@@ -1,0 +1,20 @@
+/* Design « Clair violet lavande » : doux, centré, la réponse en italique. */
+:root {
+  --ecriture: Georgia, serif;
+  --graisse: 400;
+
+  --fond: #e8dffb;
+  --texte: #2e1c5c;
+  --bord: 0;
+  --arrondi: 18px;
+
+  --cadre: #ffffff;
+  --cadre-reponse: #bfa8f2;
+  --texte-reponse: #2a1656;
+
+  --bouton: #5b3bb0;
+  --texte-bouton: #ffffff;
+}
+
+main { text-align: center; }
+#reponse { font-style: italic; }

@@ -1,0 +1,16 @@
+/* Design « Clair beige sable » : la plage, et la mer pour la réponse. */
+:root {
+  --police: "Trebuchet MS", sans-serif;
+
+  --fond: #f3e5c8;
+  --texte: #33270f;
+  --bord: 0;
+  --arrondi: 8px;
+
+  --cadre: #fffaf0;
+  --cadre-reponse: #1d6470;
+  --texte-reponse: #fdf3dd;
+
+  --bouton: #33270f;
+  --texte-bouton: #fffaf0;
+}

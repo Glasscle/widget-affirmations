@@ -1,0 +1,19 @@
+/* Design « Noir et blanc » : une affiche, sans aucune couleur. */
+:root {
+  --ecriture: "Arial Black", Arial, sans-serif;
+  --graisse: 900;
+
+  --fond: #ffffff;
+  --texte: #000000;
+  --bord: 4px solid #000000;
+  --arrondi: 0;
+
+  --cadre: #ffffff;
+  --cadre-reponse: #000000;
+  --texte-reponse: #ffffff;
+
+  --bouton: #ffffff;
+  --texte-bouton: #000000;
+}
+
+button { border: var(--bord); }
