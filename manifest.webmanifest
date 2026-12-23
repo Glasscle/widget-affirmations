@@ -1,0 +1,11 @@
+{
+  "name": "Affirmations",
+  "short_name": "Affirmations",
+  "description": "Quelques questions et leurs réponses, à chaque ouverture de l'ordinateur.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png" }]
+}

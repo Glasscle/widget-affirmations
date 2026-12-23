@@ -1,0 +1,13 @@
+/* Design « nuit » : sombre et reposant. */
+:root {
+  --fond: #0d2538;
+  --texte: #e6f0f7;
+  --bord: 2px solid #3d6480;
+
+  --cadre: #12304a;
+  --cadre-reponse: #0d2538;
+  --texte-reponse: #a9dcf7;
+
+  --bouton: #a9dcf7;
+  --texte-bouton: #0d2538;
+}

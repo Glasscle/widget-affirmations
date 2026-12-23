@@ -1,0 +1,19 @@
+/* Design « clair ». C'est aussi le design de base : ne pas le supprimer.
+   Les autres designs ne redonnent que les lignes qu'ils changent. */
+:root {
+  --police: system-ui, sans-serif;    /* la question, le bouton, les réglages */
+  --ecriture: var(--police);          /* la réponse */
+  --graisse: 700;                     /* son épaisseur : 400 = normale, 700 = grasse */
+
+  --fond: #ffffff;
+  --texte: #16181d;
+  --bord: 2px solid #16181d;
+  --arrondi: 14px;
+
+  --cadre: #ffffff;                   /* le cadre de la question */
+  --cadre-reponse: #ffe375;           /* le cadre de la réponse */
+  --texte-reponse: #16181d;
+
+  --bouton: #16181d;
+  --texte-bouton: #ffffff;
+}

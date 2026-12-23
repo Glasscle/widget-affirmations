@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affirmations</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
+  <link rel="stylesheet" href="widget.css">
+  <link rel="stylesheet" href="designs/clair.css"> <!-- le design de base -->
+  <link rel="stylesheet" id="design">              <!-- le design choisi, ajouté par widget.js -->
+  <script src="widget.js" defer></script>
+</head>
+<body hidden>
+
+  <main>
+    <section class="cadre" id="cadre-question" aria-live="polite">
+      <h1 id="numero"></h1>
+      <p id="question"></p>
+    </section>
+
+    <section class="cadre" id="cadre-reponse" aria-live="polite">
+      <h2>Réponse</h2>
+      <p id="reponse"></p>
+    </section>
+
+    <button id="bouton" type="button"></button>
+  </main>
+
+  <details>
+    <summary>Réglages</summary>
+    <div class="menus">
+      <label>Design <select id="choix-design"></select></label>
+      <label>Mode <select id="choix-mode"></select></label>
+    </div>
+  </details>
+
+  <p id="alerte" role="alert"></p>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Design « ardoise » : la question sur une feuille, la réponse à la craie. */
+@font-face { font-family: "Plume"; src: url(plume.woff2); }
+
+:root {
+  --ecriture: "Plume", cursive;
+  --graisse: 400;
+
+  --fond: #2f63c4;
+  --texte: #ffffff;
+  --bord: 0;
+
+  --cadre: #ffffff;
+  --cadre-reponse: #2b3335;
+  --texte-reponse: #f6f5ee;
+
+  --bouton: #ffffff;
+  --texte-bouton: #1d3f80;
+}
+
+#cadre-question { color: #16181d; }
+#reponse { line-height: 1.7; }
+
+/* Le bois autour de l'ardoise */
+#cadre-reponse {
+  border: 14px solid #d79a56;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 2px #8d5a26, inset 0 6px 14px 2px #0008;
+}

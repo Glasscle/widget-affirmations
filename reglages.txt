@@ -1,0 +1,18 @@
+# Les réglages du widget.
+# Un réglage par ligne, écrit :  nom -> valeur
+# Plusieurs valeurs se séparent par des virgules.
+# Le signe | fait passer à la ligne (|| saute une ligne). Les lignes qui commencent par # sont des notes.
+
+questions -> affirmations
+nombre de questions -> toutes
+mode -> ordre
+design -> ardoise
+une fois par jour -> non
+
+bouton réponse -> Réponse
+bouton suivant -> Suivant
+message de fin -> Bravo, vous êtes sur la bonne voie. || Revenez demain.
+
+# Les choix proposés dans le menu « Réglages » du widget
+designs proposés -> ardoise, cahier, clair, nuit
+modes proposés -> ordre, hasard
