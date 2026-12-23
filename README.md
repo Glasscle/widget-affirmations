@@ -11,8 +11,8 @@ Chaque ajout est un fichier à part. S'il est mal écrit, le widget le signale e
 |---|---|
 | ajouter une question | écrire une ligne `question -> réponse` dans `questions/affirmations.txt` |
 | ajouter un thème de questions | créer un fichier dans `questions/`, puis ajouter son nom à la ligne `questions` de `reglages.txt` |
-| ajouter un design | copier `designs/clair.css` sous un autre nom et changer les couleurs, puis ajouter son nom à la ligne `designs proposés` |
-| ajouter un mode | créer un fichier dans `modes/`, puis ajouter son nom à la ligne `modes proposés` |
+| ajouter un design | copier `designs/clair.css` sous un autre nom et changer les couleurs, puis ajouter une ligne `design FICHIER -> Nom affiché` dans `reglages.txt` |
+| ajouter un mode | créer un fichier dans `modes/`, puis ajouter une ligne `mode FICHIER -> Nom affiché` dans `reglages.txt` |
 | changer les boutons, le message de fin, le nombre de questions | modifier `reglages.txt` |
 
 Noms de fichiers : en minuscules, sans accent ni espace. Dans `reglages.txt`, on les écrit sans `.txt`, `.css` ou `.js`.
@@ -52,5 +52,3 @@ Ensuite, chaque fichier se modifie directement sur le site de GitHub, avec le cr
 | `index.html`, `widget.css` | la page et sa mise en page |
 | `hors-ligne.js` | la copie locale, pour les jours sans internet |
 | `manifest.webmanifest`, `icone.png` | le nom et l'icône de l'application |
-
-L'écriture d'écolier est la police Playwrite France, qui garde sa propre licence libre, l'OFL (`designs/plume-licence.txt`).

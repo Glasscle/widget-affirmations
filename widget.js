@@ -62,8 +62,6 @@ function appliquerDesign(nom) {
       $('design').onerror = echec;
       $('design').href = fichier;
     });
-    // La police de la réponse est prête avant le premier clic.
-    await document.fonts.load(`1rem ${getComputedStyle($('reponse')).fontFamily}`);
     // La barre de titre de la fenêtre prend la couleur du design.
     document.querySelector('[name=theme-color]').content = getComputedStyle(document.body).backgroundColor;
   });
@@ -71,8 +69,9 @@ function appliquerDesign(nom) {
 
 function preparerMenu(nom, appliquer) {
   const menu = $(`choix-${nom}`);
-  for (const valeur of liste(reglages[`${nom}s proposés`])) {
-    menu.add(new Option(valeur[0].toUpperCase() + valeur.slice(1), valeur));
+  // Un choix par ligne de reglages.txt, par exemple « design nuit -> Nuit ».
+  for (const [cle, titre] of Object.entries(reglages)) {
+    if (cle.startsWith(`${nom} `)) menu.add(new Option(titre, cle.slice(nom.length + 1)));
   }
   menu.value = choix(nom);
   menu.addEventListener('change', () => {
@@ -122,8 +121,11 @@ const memoire = {
   retenir(nom, valeur) { try { localStorage.setItem(`affirmations ${nom}`, valeur); } catch { /* interdit */ } },
 };
 
-// Le choix fait dans le menu passe avant celui de reglages.txt.
-const choix = (nom) => memoire.lire(nom) ?? reglages[nom];
+// Le choix fait dans le menu passe avant celui de reglages.txt, tant qu'il y est encore proposé.
+const choix = (nom) => {
+  const retenu = memoire.lire(nom);
+  return `${nom} ${retenu}` in reglages ? retenu : reglages[nom];
+};
 
 
 // ---------- Le démarrage ----------
