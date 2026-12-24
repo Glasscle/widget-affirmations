@@ -14,7 +14,7 @@ Chaque ajout est un fichier à part. S'il est mal écrit, le widget le signale e
 | ajouter un design | copier `designs/clair.css` sous un autre nom et changer les couleurs, puis ajouter une ligne `design FICHIER -> Nom affiché` dans `reglages.txt` |
 | ajouter un mode | créer un fichier dans `modes/`, puis ajouter une ligne `mode FICHIER -> Nom affiché` dans `reglages.txt` |
 | changer les boutons, le message de fin, le nombre de questions | modifier `reglages.txt` |
-| changer l'icône | remplacer `icone.png` par une autre image carrée, puis augmenter le numéro dans `manifest.webmanifest` : `icone.png?2` devient `icone.png?3` |
+| changer l'icône | remplacer `icone.png` par une autre image carrée, puis augmenter de 1 le numéro écrit après `icone.png?` dans `manifest.webmanifest` |
 
 Noms de fichiers : en minuscules, sans accent ni espace. Dans `reglages.txt`, on les écrit sans `.txt`, `.css` ou `.js`.
 
