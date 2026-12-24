@@ -14,8 +14,11 @@ Chaque ajout est un fichier à part. S'il est mal écrit, le widget le signale e
 | ajouter un design | copier `designs/clair.css` sous un autre nom et changer les couleurs, puis ajouter une ligne `design FICHIER -> Nom affiché` dans `reglages.txt` |
 | ajouter un mode | créer un fichier dans `modes/`, puis ajouter une ligne `mode FICHIER -> Nom affiché` dans `reglages.txt` |
 | changer les boutons, le message de fin, le nombre de questions | modifier `reglages.txt` |
+| changer l'icône | remplacer `icone.png` par une autre image carrée, puis augmenter le numéro dans `manifest.webmanifest` : `icone.png?2` devient `icone.png?3` |
 
 Noms de fichiers : en minuscules, sans accent ni espace. Dans `reglages.txt`, on les écrit sans `.txt`, `.css` ou `.js`.
+
+Le numéro de l'icône prévient les ordinateurs où le widget est déjà installé ; sans lui, ils gardent l'ancienne image. À l'ouverture suivante, Edge affiche **Une mise à jour est disponible pour cette application** en haut du widget : cliquer dessus, puis sur **Vérifiez la mise à jour des applications**, puis sur **Mettre à jour**. Sur Mac, supprimer l'application et refaire **Fichier > Ajouter au Dock**.
 
 Un mode reçoit toutes les questions et renvoie celles à poser. Exemple, `modes/une-par-jour.js` :
 
