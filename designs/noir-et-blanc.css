@@ -17,3 +17,7 @@
 }
 
 button { border: var(--bord); }
+
+/* « Arial Black » n'existe qu'en très gras : si un mot est en gras, les autres passent en Arial simple. */
+#reponse:has(b) { font-family: Arial, sans-serif; }
+#reponse b { font-family: var(--ecriture); }

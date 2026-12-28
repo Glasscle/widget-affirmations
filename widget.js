@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 const aujourdhui = new Date().toDateString();
 
 let reglages = {};    // le contenu de reglages.txt
+let fichiers = [];    // les fichiers de questions
 let questions = [];   // toutes les questions disponibles
 let serie = [];       // les questions choisies par le mode
 let position = 0;     // la question en cours
@@ -35,22 +36,26 @@ function afficher() {
   const [question, reponse] = serie[position];
   document.body.dataset.etat = repondu ? 'reponse' : 'question';
   $('numero').textContent = `Question ${position + 1} sur ${serie.length}`;
-  $('question').textContent = question;
-  ecrire(repondu ? reponse : '');
+  ecrire('question', question);
+  ecrire('reponse', repondu ? reponse : '');
   $('bouton').textContent = reglages[repondu ? 'bouton suivant' : 'bouton réponse'];
 }
 
 function finir() {
   document.body.dataset.etat = 'fin';
-  ecrire(reglages['message de fin']);
+  ecrire('reponse', reglages['message de fin']);
   memoire.retenir('fini le', aujourdhui);
 }
 
-// Écrit dans le deuxième cadre. Plus le texte est court, plus il s'affiche en grand (voir widget.css).
-function ecrire(texte) {
-  $('reponse').textContent = texte;
-  $('reponse').style.setProperty('--longueur', texte.length);
+// Écrit dans un cadre, avec le gras et les couleurs.
+// Plus la réponse est courte, plus elle s'affiche en grand (voir widget.css).
+function ecrire(cadre, texte = '') {
+  $(cadre).replaceChildren(...versEcran(texte, proposes('couleur')));
+  $(cadre).style.setProperty('--longueur', $(cadre).textContent.length);
 }
+
+// Remplacé au démarrage par celui de mise-en-forme.js. Sans ce fichier, le texte s'affiche tel quel.
+let versEcran = (texte) => [texte];
 
 
 // ---------- Le design et les menus ----------
@@ -69,10 +74,7 @@ function appliquerDesign(nom) {
 
 function preparerMenu(nom, appliquer) {
   const menu = $(`choix-${nom}`);
-  // Un choix par ligne de reglages.txt, par exemple « design nuit -> Nuit ».
-  for (const [cle, titre] of Object.entries(reglages)) {
-    if (cle.startsWith(`${nom} `)) menu.add(new Option(titre, cle.slice(nom.length + 1)));
-  }
+  for (const [fichier, titre] of Object.entries(proposes(nom))) menu.add(new Option(titre, fichier));
   menu.value = choix(nom);
   menu.addEventListener('change', () => {
     memoire.retenir(nom, menu.value);
@@ -82,18 +84,38 @@ function preparerMenu(nom, appliquer) {
 }
 
 
+// ---------- L'éditeur de phrases : tout est dans le dossier editeur, chargé seulement si on l'ouvre ----------
+
+// « ?. » : juste après une mise à jour, la page peut être encore l'ancienne, sans ce bouton.
+$('modifier')?.addEventListener('click', async () => {
+  $('modifier').disabled = true;
+  $('alerte').textContent = '';
+  try {
+    const { default: ouvrir } = await import('./editeur/editeur.js');
+    const textes = await ouvrir(fichiers, serie[position]?.[0], proposes('couleur'), { ecrire, nettoyer, couper, memoire });
+    questions = textes.flatMap(decouper);
+    await commencer(choix('mode'));
+  } catch (erreur) {
+    console.error(erreur);
+    $('alerte').textContent = `L'éditeur ne s'est pas ouvert. ${erreur.message}`;
+  }
+  $('modifier').disabled = false;
+});
+
+
 // ---------- Les petits outils ----------
 
 // Lit un fichier dont les lignes s'écrivent « gauche -> droite ». Les autres lignes sont ignorées.
 async function lire(fichier) {
   const reponse = await fetch(fichier);
   if (!reponse.ok) throw new Error(`Fichier introuvable : ${fichier}`);
-  return (await reponse.text())
-    .split('\n')
-    .filter((ligne) => !ligne.startsWith('#'))
-    .map((ligne) => ligne.split(/->|→/).map(nettoyer))
-    .filter((morceaux) => morceaux.length > 1);
+  return decouper(await reponse.text());
 }
+
+const decouper = (texte) => texte.split('\n').map(couper).filter(Boolean).map((morceaux) => morceaux.map(nettoyer));
+
+// « gauche -> droite » donne ses deux morceaux. Une note (#) ou une ligne sans flèche ne donne rien.
+const couper = (ligne) => ligne.trim().match(/^(?!#)(.*?)(?:->|→)(.*)$/)?.slice(1).map((morceau) => morceau.trim());
 
 // Le signe | devient un retour à la ligne, l'apostrophe droite devient courbe,
 // et « ? » ou « ! » ne se retrouvent jamais seuls au début d'une ligne.
@@ -101,6 +123,11 @@ const nettoyer = (texte) => texte.trim()
   .replace(/ *\| */g, '\n')
   .replace(/'/g, '’')
   .replace(/ ([?!:;»])/g, '\u00a0$1');
+
+// Les choix proposés dans reglages.txt : la ligne « design nuit -> Nuit » donne { nuit: 'Nuit' }.
+const proposes = (nom) => Object.fromEntries(Object.entries(reglages)
+  .filter(([cle]) => cle.startsWith(`${nom} `))
+  .map(([cle, valeur]) => [cle.slice(nom.length + 1), valeur]));
 
 const liste = (texte = '') => texte.split(',').map((nom) => nom.trim()).filter(Boolean);
 
@@ -133,8 +160,12 @@ const choix = (nom) => {
 async function demarrer() {
   reglages = Object.fromEntries(await lire('reglages.txt'));
 
-  const fichiers = liste(reglages.questions).map((nom) => `questions/${nom}.txt`);
-  questions = (await Promise.all(fichiers.map((fichier) => essayer(fichier, lire, [])))).flat();
+  ({ versEcran } = await essayer('mise-en-forme.js', (fichier) => import(`./${fichier}`), { versEcran }));
+
+  const noms = liste(reglages.questions).map((nom) => `questions/${nom}.txt`);
+  const lus = await Promise.all(noms.map((fichier) => essayer(fichier, lire, [])));
+  fichiers = noms.filter((_, i) => lus[i].length);
+  questions = lus.flat();
   if (!questions.length) throw new Error('Aucune question trouvée dans le dossier questions.');
 
   await appliquerDesign(choix('design'));
@@ -147,11 +178,9 @@ async function demarrer() {
 }
 
 // Garde une copie sur l'ordinateur pour les jours sans internet : voir hors-ligne.js.
-// À la toute première visite, on recharge une fois pour que cette copie soit complète.
+// À la toute première visite, ou quand hors-ligne.js a changé, on recharge une fois pour que tout soit à jour.
 async function garderUneCopie() {
-  if (!navigator.serviceWorker.controller) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
-  }
+  navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
   await navigator.serviceWorker.register('hors-ligne.js');
 }
 
@@ -163,8 +192,9 @@ if (matchMedia('(display-mode: standalone)').matches && !memoire.lire('taille'))
 }
 
 // Fenêtre restée ouverte depuis la veille : on recharge, ce qui prend aussi les nouveautés de GitHub.
+// Jamais pendant qu'on écrit dans l'éditeur.
 setInterval(() => {
-  if (new Date().toDateString() !== aujourdhui) location.reload();
+  if (new Date().toDateString() !== aujourdhui && document.body.dataset.etat !== 'edition') location.reload();
 }, 60_000);
 
 garderUneCopie().catch(() => { /* le widget marche aussi sans copie */ });

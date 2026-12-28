@@ -24,3 +24,11 @@ design nuit -> Nuit
 
 mode ordre -> Ordre
 mode hasard -> Hasard
+
+# Les couleurs de l'éditeur de phrases. Une par ligne, écrite :  couleur NOM -> teinte, de 0 à 360
+couleur rouge -> 25
+couleur orange -> 55
+couleur vert -> 145
+couleur bleu -> 255
+couleur violet -> 300
+couleur rose -> 350

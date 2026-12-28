@@ -1,4 +1,5 @@
 # Une question par ligne, écrite :  question -> réponse
+# Gras :  **mot**     Couleur :  [rouge]mot[/rouge]     Le widget l'écrit pour vous :  Réglages > Modifier les phrases
 
 Quel mot peut protéger ta tranquillité ? -> Non
 Qu'est-ce qu'on dit quand quelque chose nous rend inconfortable ? -> Non merci

@@ -1,0 +1,117 @@
+<!-- L'éditeur de phrases : ses boutons, leur apparence et ses deux petites fenêtres. Tout est mis en marche par editeur.js. -->
+
+<style>
+  [data-etat="edition"] :is(#bouton, details) { display: none; }
+  [data-etat="edition"] main { grid-template-rows: 1fr 1fr; }
+
+  /* Les cadres où l'on écrit : tout le cadre se clique, et un cadre vide dit quoi y mettre. */
+  .cadre [contenteditable] {
+    align-self: stretch;
+    align-content: center;
+    white-space: pre-wrap;
+    cursor: text;
+  }
+  [contenteditable]:focus { outline: 1px dashed currentColor; outline-offset: 5px; border-radius: 4px; }
+  [contenteditable]:empty::before { font-size: 1.5rem; opacity: .7; }
+  #question:empty::before { content: "Écrivez la question"; }
+  #reponse:empty::before { content: "Écrivez la réponse"; }
+  .cadre ::selection { background: rgb(128 128 128 / .4); }   /* sans cacher la couleur du mot sélectionné */
+
+  #editeur { display: grid; gap: .5rem; width: 100%; max-width: 30rem; }
+  #message { min-height: 2.8em; font-size: max(.9375rem, 13px); }
+
+  .outils { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .outils button {
+    flex: 1 1 auto;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 .75rem;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: var(--fond);
+    font-size: 1rem;
+  }
+  .outils button:not([data-couleur]) { color: var(--texte); }
+  .outils #enregistrer { background: var(--bouton); color: var(--texte-bouton); }
+
+  /* La palette : une pastille par couleur de reglages.txt. Un anneau montre ce qui est déjà mis. */
+  #palette { --derriere: var(--fond); }
+  #palette button { flex: none; width: 40px; padding: 0; box-shadow: none; }
+  #palette [data-couleur] { border: 0; border-radius: 50%; }
+  #palette [data-couleur]::before { content: ""; display: block; width: 26px; height: 26px; margin: auto; border-radius: 50%; background: currentColor; }
+  #palette [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--texte); }
+  #palette #gras { font-weight: 800; }
+  #palette #retour { margin-left: auto; font-size: 1.5rem; }
+
+  dialog {
+    width: min(26rem, 100vw - 2rem);
+    margin: auto;
+    padding: 1.25rem;
+    border: var(--bord);
+    border-radius: var(--arrondi);
+    background: var(--fond);
+    color: var(--texte);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+  dialog form { display: grid; gap: .75rem; }
+  dialog h2 { font-size: 1.25rem; font-weight: 600; }
+  dialog ol { padding-left: 1.25rem; }
+  dialog a { color: inherit; }
+  dialog b { white-space: nowrap; }
+  dialog :is(input, textarea) { width: 100%; padding: 10px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; }
+  #cle { -webkit-text-security: disc; }   /* des points, sans que le navigateur propose de retenir un mot de passe */
+  dialog textarea { height: 9rem; font: .8125rem/1.5 ui-monospace, monospace; }
+</style>
+
+<div class="outils" id="palette">
+  <button type="button" id="gras" title="Gras (Ctrl + B)">G</button>
+  <button type="button" id="retour" title="Annuler le dernier changement (Ctrl + Z)" aria-label="Annuler le dernier changement">↶</button>
+</div>
+
+<div class="outils">
+  <button type="button" id="precedente" title="Phrase précédente" aria-label="Phrase précédente">‹</button>
+  <button type="button" id="suivante" title="Phrase suivante" aria-label="Phrase suivante">›</button>
+  <button type="button" id="ajouter" title="Ajouter une phrase après celle-ci">Ajouter</button>
+  <button type="button" id="supprimer" title="Supprimer cette phrase">Supprimer</button>
+</div>
+
+<p id="message" role="status"></p>
+
+<div class="outils">
+  <button type="button" id="enregistrer" title="Enregistrer sur GitHub (commit)">Enregistrer</button>
+  <button type="button" id="copier" title="Copier le texte du fichier, pour le coller soi-même sur GitHub">Copier le texte</button>
+  <button type="button" id="fermer">Fermer</button>
+</div>
+
+<!-- La première fois qu'on enregistre -->
+<dialog id="fenetre-cle">
+  <form method="dialog">
+    <h2>Une clé, une seule fois</h2>
+    <p>Pour écrire dans votre dépôt, GitHub demande une clé. Elle reste sur cet ordinateur.</p>
+    <ol>
+      <li><a id="creer-cle" target="_blank" rel="noopener">Ouvrez cette page de GitHub</a>, déjà remplie.</li>
+      <li>Sous <b>Repository access</b>, choisissez <b>Only select repositories</b>, puis <b>widget-affirmations</b>.</li>
+      <li>Plus bas, vérifiez que <b>Contents</b> est sur <b>Read and write</b>.</li>
+      <li>Cliquez sur <b>Generate token</b>, puis copiez la clé.</li>
+    </ol>
+    <label>Collez la clé ici <input id="cle" autocomplete="off" spellcheck="false"></label>
+    <div class="outils">
+      <button value="enregistrer">Enregistrer</button>
+      <button value="annuler">Annuler</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Pour enregistrer soi-même, sans clé -->
+<dialog id="fenetre-texte">
+  <form method="dialog">
+    <h2 id="titre-du-texte"></h2>
+    <ol>
+      <li><a id="ouvrir-github" target="_blank" rel="noopener">Ouvrez <span id="nom-du-fichier"></span> sur GitHub</a>.</li>
+      <li>Cliquez dans le texte, puis <b>Ctrl + A</b> et <b>Ctrl + V</b> (sur Mac : <b>⌘ A</b> et <b>⌘ V</b>).</li>
+      <li>Cliquez sur <b>Commit changes</b>.</li>
+    </ol>
+    <textarea id="texte-brut" readonly aria-label="Le texte du fichier"></textarea>
+    <div class="outils"><button>Fermer</button></div>
+  </form>
+</dialog>
